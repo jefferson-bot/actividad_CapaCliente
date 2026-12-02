@@ -1,0 +1,7 @@
+node_modules/
+**/node_modules/
+frontend/dist/
+.env
+**/.env
+*.log
+base_de_datos/data/
