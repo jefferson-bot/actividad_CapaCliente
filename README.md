@@ -1,6 +1,6 @@
 # Formación Huila
 
-Sistema de gestión académica con una interfaz web y una API REST. La API lee y guarda todos los registros directamente en `message.json`, en las colecciones `programas`, `aprendices`, `instructores`, `cursos`, `matriculas` y `calificaciones`.
+Sistema de gestión académica con una interfaz web y una API REST. La API lee y guarda todos los registros directamente en `backend/data/message.json`, en las colecciones `programas`, `aprendices`, `instructores`, `cursos`, `matriculas` y `calificaciones`.
 
 ## Ejecutar con Docker
 
@@ -17,7 +17,7 @@ docker compose up --build
 - API: `http://localhost:3001`
 - Estado de la API: `http://localhost:3001/health`
 
-El archivo de datos de la raíz se monta en el contenedor. Los registros nuevos permanecen en `message.json` aunque se reinicien los servicios. No ejecutes varias instancias de la API escribiendo en el mismo archivo al mismo tiempo.
+El archivo de datos se monta en el contenedor. Los registros nuevos permanecen en `backend/data/message.json` aunque se reinicien los servicios. No ejecutes varias instancias de la API escribiendo en el mismo archivo al mismo tiempo.
 
 Para detener los servicios: `docker compose down`. Esto no elimina los registros.
 
@@ -27,7 +27,7 @@ Requisitos: Node.js 20 o posterior y `npm`. Necesitarás **dos terminales** abie
 
 ### 1. Levantar el servidor de pruebas (Backend / API)
 
-El servidor de pruebas expone la API REST y lee/guarda los datos en el archivo `message.json` de la raíz del proyecto.
+El servidor de pruebas expone la API REST y lee/guarda los datos en el archivo `backend/data/message.json`.
 
 1. Abre una terminal y entra a la carpeta `backend/`:
 
@@ -140,7 +140,7 @@ Content-Type: application/json
 
 En el sitio, usa los módulos de la barra de navegación para abrir los listados. Cada módulo permite buscar y filtrar; desde un registro se puede abrir el detalle, editarlo o eliminarlo. La página de inicio muestra los recuentos y accesos a todos los módulos.
 
-También puedes consultar los registros directamente con `GET`, por ejemplo `http://localhost:3001/aprendices`. El archivo `message.json` contiene los datos en formato JSON y se actualiza al crear, editar o eliminar registros desde la API o el sitio.
+También puedes consultar los registros directamente con `GET`, por ejemplo `http://localhost:3001/aprendices`. El archivo `backend/data/message.json` contiene los datos en formato JSON y se actualiza al crear, editar o eliminar registros desde la API o el sitio.
 
 ## Pruebas y compilación
 

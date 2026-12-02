@@ -6,12 +6,12 @@ services:
     restart: unless-stopped
     environment:
       PORT: ${BACKEND_PORT:?Define BACKEND_PORT en .env}
-      MESSAGE_FILE: /app/message.json
+      MESSAGE_FILE: /app/data/message.json
       CORS_ORIGINS: ${CORS_ORIGINS:?Define CORS_ORIGINS en .env}
     ports:
       - "${API_PORT:?Define API_PORT en .env}:${BACKEND_PORT:?Define BACKEND_PORT en .env}"
     volumes:
-      - ./message.json:/app/message.json
+      - ./backend/data/message.json:/app/data/message.json
 
   frontend:
     build:

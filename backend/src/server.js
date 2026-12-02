@@ -10,7 +10,10 @@ dotenv.config({ path: path.resolve(here, '../.env') });
 
 const app = express();
 const port = Number(process.env.PORT);
-const store = new JsonStore(process.env.MESSAGE_FILE || path.resolve(here, '../../message.json'));
+const messageFile = process.env.MESSAGE_FILE
+  ? path.resolve(here, '..', process.env.MESSAGE_FILE)
+  : path.resolve(here, '../data/message.json');
+const store = new JsonStore(messageFile);
 const allowedOrigins = new Set(
   (process.env.CORS_ORIGINS || 'http://localhost:5173,http://localhost:5500,http://localhost:8080,http://127.0.0.1:5173,http://127.0.0.1:8080')
     .split(',')
