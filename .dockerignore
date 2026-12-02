@@ -1,7 +1,0 @@
-.git
-.env
-**/.env
-**/node_modules
-frontend/dist
-base_de_datos/legacy
-docs
