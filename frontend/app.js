@@ -617,14 +617,85 @@ async function loadManualText(manualId) {
   renderRulesContent();
 }
 
+function renderMarkdownSimple(markdown) {
+  const lines = String(markdown || '').split(/\r?\n/);
+  const html = [];
+  let inList = false;
+  const closeList = () => {
+    if (inList) {
+      html.push('</ul>');
+      inList = false;
+    }
+  };
+  const inlineFormat = (text) => escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) {
+      closeList();
+      continue;
+    }
+    if (line === '---') {
+      closeList();
+      html.push('<hr>');
+    } else if (line.startsWith('### ')) {
+      closeList();
+      html.push(`<h3>${inlineFormat(line.slice(4))}</h3>`);
+    } else if (line.startsWith('## ')) {
+      closeList();
+      html.push(`<h2>${inlineFormat(line.slice(3))}</h2>`);
+    } else if (line.startsWith('# ')) {
+      closeList();
+      html.push(`<h1>${inlineFormat(line.slice(2))}</h1>`);
+    } else if (line.startsWith('> ')) {
+      closeList();
+      html.push(`<blockquote>${inlineFormat(line.slice(2))}</blockquote>`);
+    } else if (/^([-*]|\d+\.)\s+/.test(line)) {
+      if (!inList) {
+        html.push('<ul>');
+        inList = true;
+      }
+      html.push(`<li>${inlineFormat(line.replace(/^([-*]|\d+\.)\s+/, ''))}</li>`);
+    } else if (line.startsWith('|')) {
+      closeList();
+      if (!/^\|[\s:-]+\|$/.test(line.replace(/[^|:\-\s]/g, ''))) {
+        const cells = line.split('|').slice(1, -1).map((c) => inlineFormat(c.trim()));
+        if (cells.length) html.push(`<p>${cells.join(' · ')}</p>`);
+      }
+    } else {
+      closeList();
+      html.push(`<p>${inlineFormat(line)}</p>`);
+    }
+  }
+  closeList();
+  return html.join('');
+}
+
 function renderRulesAndManuals() {
+  const tabParam = new URLSearchParams(location.search).get('tab');
+  if (tabParam && ['reglamento', 'aprendices', 'manuales'].includes(tabParam)) {
+    rulesState.tab = tabParam;
+  }
   app.innerHTML = `
     <a class="back-link" href="/" data-link>← Volver al inicio</a>
-    ${pageHeading(
-      'Normativa SENA · Regional Huila',
-      'Reglas y Manuales SENA',
-      'Consulta el Reglamento del Aprendiz (Acuerdo 009 de 2024), la guía para nuevos aprendices y los manuales anexos.',
-    )}
+    <section class="rules-hero">
+      <div>
+        <div class="hero-badge">Normativa SENA · Regional Huila</div>
+        <h1>Reglas y Manuales SENA</h1>
+        <p>Consulta de forma clara el Reglamento del Aprendiz (Acuerdo 009 de 2024), la guía de ingreso para nuevos aprendices y los manuales anexos descargables.</p>
+      </div>
+      <div class="heading-actions">
+        ${linkButton('/aprendices/nuevo', 'Registrar aprendiz', 'primary-hero')}
+      </div>
+    </section>
+    <div class="rules-highlights">
+      <div class="highlight-box"><strong>Planes de mejoramiento</strong><span>Máximo 2 por fase o módulo, con plazo hasta de 20 días calendario.</span></div>
+      <div class="highlight-box"><strong>5 alternativas productivas</strong><span>Contrato, vínculo laboral, proyecto productivo, pasantía o monitoría.</span></div>
+      <div class="highlight-box"><strong>Escala de evaluación SENA</strong><span>Nota ≥ 3.0 equivale a <b>A (Aprobado)</b>; nota &lt; 3.0 equivale a <b>D (Mejoramiento)</b>.</span></div>
+    </div>
     <div class="rules-tabs" role="tablist" aria-label="Secciones normativas SENA">
       <button class="chip" type="button" data-rules-tab="reglamento" aria-pressed="${rulesState.tab === 'reglamento'}">Reglamento (Acuerdo 009/2024)</button>
       <button class="chip" type="button" data-rules-tab="aprendices" aria-pressed="${rulesState.tab === 'aprendices'}">Nuevos Aprendices y Formaciones</button>
@@ -667,7 +738,7 @@ function renderRulesContent() {
           </div>
           <a class="btn secondary" href="${selected.path}" target="_blank" rel="noopener">Abrir archivo completo ↗</a>
         </div>
-        <pre>${escapeHtml(rulesState.manualText || 'Selecciona un manual para visualizarlo.')}</pre>
+        <div class="manual-body">${renderMarkdownSimple(rulesState.manualText || 'Selecciona un manual para visualizarlo.')}</div>
       </section>`;
     return;
   }
@@ -737,6 +808,7 @@ document.addEventListener('click', async (event) => {
   const tabButton = event.target.closest('[data-rules-tab]');
   if (tabButton) {
     rulesState.tab = tabButton.dataset.rulesTab;
+    history.replaceState({}, '', `/reglamento?tab=${encodeURIComponent(rulesState.tab)}`);
     renderRulesAndManuals();
     return;
   }
