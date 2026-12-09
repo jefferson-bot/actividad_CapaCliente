@@ -86,6 +86,8 @@ const modules = {
 
 const app = document.querySelector('#app');
 const toastElement = document.querySelector('#toast');
+const navToggle = document.querySelector('#nav-toggle');
+const mainNav = document.querySelector('#main-nav');
 const cache = {};
 let toastTimer;
 const listFilters = {};
@@ -159,6 +161,13 @@ function pageHeading(eyebrow, title, description, actions = '') {
 
 function linkButton(href, text, secondary = false) {
   return `<a class="btn${secondary ? ' secondary' : ''}" href="${href}" data-link>${escapeHtml(text)}</a>`;
+}
+
+function setNavOpen(open) {
+  if (!navToggle || !mainNav) return;
+  mainNav.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
 }
 
 function setActiveNav() {
@@ -275,11 +284,14 @@ function renderListResults(resource) {
       <div class="table-wrap"><table>
         <thead><tr>${config.columns.map((field) => `<th>${escapeHtml(config.fields.find((item) => item.key === field)?.label || field)}</th>`).join('')}<th aria-label="Acciones"></th></tr></thead>
         <tbody>${rows.map((row) => `<tr>
-          ${config.columns.map((field, index) => `<td>${index === 0 ? `<a class="record-name" href="/${resource}/${encodeURIComponent(row.id)}" data-link>${renderCell(resource, field, row)}</a>` : renderCell(resource, field, row)}</td>`).join('')}
-          <td><div class="row-actions">
-            <a class="icon-btn" href="/${resource}/${encodeURIComponent(row.id)}" data-link aria-label="Ver detalle">↗</a>
-            <a class="icon-btn" href="/${resource}/${encodeURIComponent(row.id)}/editar" data-link aria-label="Editar">✎</a>
-            <button class="icon-btn" data-delete="${escapeHtml(row.id)}" aria-label="Eliminar">⌫</button>
+          ${config.columns.map((field, index) => {
+            const label = config.fields.find((item) => item.key === field)?.label || field;
+            return `<td data-label="${escapeHtml(label)}">${index === 0 ? `<a class="record-name" href="/${resource}/${encodeURIComponent(row.id)}" data-link>${renderCell(resource, field, row)}</a>` : renderCell(resource, field, row)}</td>`;
+          }).join('')}
+          <td class="actions-cell"><div class="row-actions">
+            <a class="icon-btn" href="/${resource}/${encodeURIComponent(row.id)}" data-link aria-label="Ver detalle" title="Ver detalle">↗</a>
+            <a class="icon-btn" href="/${resource}/${encodeURIComponent(row.id)}/editar" data-link aria-label="Editar" title="Editar">✎</a>
+            <button class="icon-btn" data-delete="${escapeHtml(row.id)}" aria-label="Eliminar" title="Eliminar">⌫</button>
           </div></td>
         </tr>`).join('')}</tbody>
       </table></div>` : `<div class="empty"><strong>${cache[resource].length ? 'No hay coincidencias' : 'Todavía no hay registros'}</strong>${cache[resource].length ? 'Cambia los filtros para ver más resultados.' : `Crea el primer registro de ${config.label.toLowerCase()}.`}</div>`;
@@ -415,9 +427,22 @@ function route() {
 }
 
 function navigate(url) {
+  setNavOpen(false);
   history.pushState({}, '', url);
   route();
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+if (navToggle && mainNav) {
+  navToggle.addEventListener('click', () => {
+    setNavOpen(!mainNav.classList.contains('open'));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mainNav.classList.contains('open')) setNavOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (mainNav.classList.contains('open') && !event.target.closest('.topbar')) setNavOpen(false);
+  });
 }
 
 document.addEventListener('click', async (event) => {
