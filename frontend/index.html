@@ -3,17 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#16194a">
-  <title>Formación Huila · Gestión académica</title>
+  <meta name="theme-color" content="#00324D">
+  <title>SENA Regional Huila · Gestión Académica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" data-link><span class="brand-mark">F</span><span>Formación <b>Huila</b></span></a>
+    <a class="brand" href="/" data-link>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+          <circle cx="16" cy="7.5" r="3.5" fill="currentColor"/>
+          <path d="M16 12.5c-5.2 0-9.5 3.1-9.5 3.1l2.1 3.2s3.1-1.9 5.5-2.1L10.5 27h3.8l1.7-5.6L17.7 27h3.8l-3.6-10.3c2.4.2 5.5 2.1 5.5 2.1l2.1-3.2s-4.3-3.1-9.5-3.1Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>SENA <b>Huila</b></strong>
+        <small>Formación Profesional Integral</small>
+      </span>
+    </a>
     <span class="connection" id="connection" title="Estado de conexión con la API"><i></i><span>Verificando API</span></span>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú de navegación">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
@@ -25,11 +36,25 @@
       <a href="/cursos" data-link>Cursos</a>
       <a href="/matriculas" data-link>Matrículas</a>
       <a href="/calificaciones" data-link>Calificaciones</a>
+      <a href="/reglamento" data-link>Reglas y Manuales</a>
     </nav>
   </header>
   <main id="app" class="page" aria-live="polite">
     <div class="loading"><span class="spinner"></span> Cargando...</div>
   </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>SENA · Regional Huila</strong>
+        <span>Sistema de Gestión Académica · Reglamento del Aprendiz (Acuerdo 009 de 2024)</span>
+      </div>
+      <div class="footer-links">
+        <a href="/reglamento" data-link>Reglas y Manuales</a>
+        <a href="/manuales/reglamento-aprendiz-sena-acuerdo-009-2024.md" target="_blank" rel="noopener">Acuerdo 009/2024 (.md)</a>
+        <a href="/manuales/manual-nuevos-aprendices-y-formaciones.md" target="_blank" rel="noopener">Manual Aprendices (.md)</a>
+      </div>
+    </div>
+  </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
