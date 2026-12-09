@@ -7,12 +7,63 @@ const SENA_ACTIVE_STATES = new Set([
 const SENA_WARN_STATES = new Set(['Aplazado', 'Trasladado', 'Condicionado', 'En mejoramiento']);
 
 const moduleGuides = {
-  programas: 'Regla SENA: Cada programa tiene código único, nivel oficial (Operario, Auxiliar, Técnico, Tecnólogo, Especialización o Complementaria) y duración en meses incluyendo etapa lectiva y productiva.',
-  aprendices: 'Regla SENA (Acuerdo 009/2024): Documento (6–12 dígitos) y correo únicos. Los aprendices nuevos inician en estado Activo o En etapa lectiva y pueden registrar novedades académicas.',
-  instructores: 'Regla SENA: Registra instructores con documento y correo únicos y su especialidad técnica o transversal para asignarlos a cursos y competencias.',
-  cursos: 'Regla SENA: Cada curso o competencia debe estar asociado a un programa de formación y a un instructor responsable.',
-  matriculas: 'Regla SENA: Un aprendiz no puede matricularse dos veces en el mismo curso. El estado refleja su avance entre etapa lectiva, productiva o retiro.',
-  calificaciones: 'Escala SENA: Notas de 0.0 a 5.0. Nota ≥ 3.0 equivale a A (Aprobado); nota < 3.0 equivale a D (No Aprobado, requiere Plan de Mejoramiento en máximo 20 días calendario).',
+  programas: 'Catálogo de referencia: el código de esta aplicación es interno. Confirma nombre, nivel, duración y convocatoria en la ficha y los canales oficiales antes de registrar cupos.',
+  aprendices: 'El aplicativo comprueba los datos básicos y evita documentos o correos duplicados. Registra la información tal como aparece en los documentos y sistemas institucionales.',
+  instructores: 'Registra únicamente información verificada. Los perfiles de ejemplo están inactivos y no representan instructores reales del SENA.',
+  cursos: 'Regla de integridad del aplicativo: relaciona cada curso con un programa y con un instructor activo.',
+  matriculas: 'Regla de integridad del aplicativo: no permite duplicar la matrícula de una persona en el mismo curso.',
+  calificaciones: 'El aplicativo permite notas de 0.0 a 5.0 y muestra una equivalencia A/D de referencia. Confirma el resultado de aprendizaje y la escala aplicable con el instructor.',
+};
+
+const formNormGuides = {
+  programas: {
+    title: 'Antes de registrar un programa',
+    rules: [
+      'El código es un identificador interno de este aplicativo; no es el código oficial del programa ni el número de ficha.',
+      'Verifica el nombre, nivel y duración en el diseño curricular o ficha oficial; los valores de ejemplo son orientativos.',
+      'Marca las inscripciones como abiertas únicamente después de confirmar una convocatoria vigente en los canales oficiales del SENA.',
+    ],
+  },
+  aprendices: {
+    title: 'Orientación para registrar un aprendiz',
+    rules: [
+      'La validación de este aplicativo acepta documentos de 6 a 12 dígitos y celulares de 10 dígitos; confirma los requisitos documentales de la convocatoria.',
+      'Usa un correo vigente que el aprendiz pueda consultar y verifica los datos antes de guardar.',
+      'El estado es un dato de seguimiento local: ajústalo a la situación confirmada en los sistemas institucionales.',
+    ],
+  },
+  instructores: {
+    title: 'Orientación para registrar un instructor',
+    rules: [
+      'Documento y correo son únicos dentro de este aplicativo; registra únicamente datos verificados y autorizados.',
+      'Describe el área técnica o transversal según el perfil confirmado por el centro de formación.',
+      'Los perfiles demostrativos del catálogo están inactivos y no deben asignarse a cursos reales.',
+    ],
+  },
+  cursos: {
+    title: 'Reglas del aplicativo para registrar un curso',
+    rules: [
+      'Selecciona un programa y un instructor activo; estas relaciones son obligatorias en el aplicativo.',
+      'La duración debe ser mayor que cero. Usa las horas definidas en la planeación o ficha correspondiente.',
+      'El estado es de seguimiento local y no reemplaza los registros institucionales.',
+    ],
+  },
+  matriculas: {
+    title: 'Reglas del aplicativo para registrar una matrícula',
+    rules: [
+      'El aplicativo evita repetir la combinación de aprendiz y curso.',
+      'La fecha debe corresponder al registro confirmado y se captura en formato año-mes-día.',
+      'Actualiza el estado local según la información confirmada por el centro de formación.',
+    ],
+  },
+  calificaciones: {
+    title: 'Registro de evaluación y equivalencia del aplicativo',
+    rules: [
+      'El aplicativo acepta una nota entre 0.0 y 5.0 y muestra A/D como equivalencia local de referencia.',
+      'La nota y el estado del resultado de aprendizaje deben corresponder a los criterios y evidencias definidos por el instructor.',
+      'Registra en Observación la evidencia o el seguimiento pertinente, evitando información personal innecesaria.',
+    ],
+  },
 };
 
 const modules = {
@@ -20,13 +71,13 @@ const modules = {
     label: 'Programas', singular: 'Programa', icon: '⌂',
     fields: [
       { key: 'nombre', label: 'Nombre del programa', required: true },
-      { key: 'codigo', label: 'Código / Ficha', required: true, hint: 'Identificador único del programa (ej. ADSO, DSI)' },
+      { key: 'codigo', label: 'Código interno del aplicativo', required: true, hint: 'Identificador único local; no es el código oficial SENA ni el número de ficha.' },
       {
         key: 'nivel', label: 'Nivel de formación', required: true,
         options: ['Operario', 'Auxiliar', 'Técnico', 'Tecnólogo', 'Especialización Tecnológica', 'Formación Complementaria'],
       },
-      { key: 'duracion', label: 'Duración (meses)', type: 'number', min: 1, required: true, hint: 'Incluye etapa lectiva y productiva' },
-      { key: 'estado', label: 'Inscripciones abiertas', type: 'boolean', required: true },
+      { key: 'duracion', label: 'Duración (meses)', type: 'number', min: 1, required: true, hint: 'Confirma la duración en la ficha o diseño curricular oficial.' },
+      { key: 'estado', label: 'Inscripciones abiertas', type: 'boolean', required: true, hint: 'Marca Sí solo si verificaste una convocatoria vigente.' },
     ],
     columns: ['codigo', 'nombre', 'nivel', 'duracion', 'estado'],
     refs: [],
@@ -35,11 +86,11 @@ const modules = {
   aprendices: {
     label: 'Aprendices', singular: 'Aprendiz',
     fields: [
-      { key: 'documento', label: 'Documento', required: true, pattern: '[0-9]{6,12}', hint: 'Entre 6 y 12 dígitos, sin puntos ni espacios' },
+      { key: 'documento', label: 'Documento', required: true, pattern: '[0-9]{6,12}', hint: 'Validación local: entre 6 y 12 dígitos, sin puntos ni espacios.' },
       { key: 'nombres', label: 'Nombres', required: true, minLength: 2 },
       { key: 'apellidos', label: 'Apellidos', required: true, minLength: 2 },
-      { key: 'correo', label: 'Correo electrónico', type: 'email', required: true, hint: 'Correo activo para SOFIA Plus y Zajuna' },
-      { key: 'telefono', label: 'Teléfono celular', required: true, pattern: '[0-9]{10}', hint: '10 dígitos' },
+      { key: 'correo', label: 'Correo electrónico', type: 'email', required: true, hint: 'Usa un correo activo y verificado por el aprendiz.' },
+      { key: 'telefono', label: 'Teléfono celular', required: true, pattern: '[0-9]{10}', hint: 'Validación local: 10 dígitos.' },
       { key: 'fechaNacimiento', label: 'Fecha de nacimiento', type: 'date', required: true },
       { key: 'ciudad', label: 'Ciudad / Municipio', required: true },
       { key: 'programaId', label: 'Programa de formación', type: 'relation', resource: 'programas', required: false },
@@ -63,7 +114,7 @@ const modules = {
       { key: 'nombres', label: 'Nombres', required: true },
       { key: 'apellidos', label: 'Apellidos', required: true },
       { key: 'correo', label: 'Correo electrónico', type: 'email', required: true },
-      { key: 'especialidad', label: 'Especialidad técnica', required: true },
+      { key: 'especialidad', label: 'Especialidad técnica o transversal', required: true, hint: 'Registra el área verificada para este instructor.' },
       { key: 'estado', label: 'Activo', type: 'boolean', required: true },
     ],
     columns: ['documento', 'nombres', 'apellidos', 'correo', 'especialidad', 'estado'],
@@ -103,7 +154,7 @@ const modules = {
     label: 'Calificaciones', singular: 'Calificación',
     fields: [
       { key: 'matriculaId', label: 'Matrícula', type: 'relation', resource: 'matriculas', required: true },
-      { key: 'nota', label: 'Nota (0.0 a 5.0)', type: 'number', min: 0, max: 5, step: 0.1, required: true, hint: '≥ 3.0 = A (Aprobado) · < 3.0 = D (Plan de mejoramiento)' },
+      { key: 'nota', label: 'Nota (0.0 a 5.0)', type: 'number', min: 0, max: 5, step: 0.1, required: true, hint: 'Equivalencia local de referencia: ≥ 3.0 = A · < 3.0 = D. Confirma los criterios de evaluación aplicables.' },
       { key: 'observacion', label: 'Observación / Evidencia', type: 'textarea' },
       { key: 'fecha', label: 'Fecha de evaluación', type: 'date', required: true },
     ],
@@ -127,34 +178,32 @@ const senaRulesSections = {
     },
     {
       tag: 'Etapa Lectiva',
-      title: 'Evaluación y Planes de Mejoramiento',
-      body: 'Durante la etapa lectiva el aprendiz desarrolla competencias técnicas y transversales evaluadas mediante evidencias de conocimiento, desempeño y producto.',
+      title: 'Evaluación y seguimiento del aprendizaje',
+      body: 'Los resultados de aprendizaje se valoran con las evidencias y criterios definidos para el programa y orientados por el instructor.',
       items: [
-        'A (Aprobado): equivale a nota ≥ 3.0 en este aplicativo.',
-        'D (No Aprobado): equivale a nota < 3.0 y activa un Plan de Mejoramiento.',
-        'Límite: máximo 2 planes de mejoramiento por fase o módulo, con plazo hasta de 20 días calendario.',
+        'La escala numérica y la etiqueta A/D mostradas en este aplicativo son una equivalencia local de referencia.',
+        'Los planes de mejoramiento, sus plazos y su seguimiento deben aplicarse según la versión vigente del reglamento y las indicaciones del centro.',
+        'Conserva las evidencias y acuerdos de evaluación en los canales institucionales correspondientes.',
       ],
     },
     {
       tag: 'Etapa Productiva',
-      title: '5 alternativas oficiales de práctica',
-      body: 'Al finalizar la etapa lectiva, el aprendiz aplica sus competencias en situaciones reales de trabajo mediante una de las opciones del Acuerdo 009 de 2024:',
+      title: 'Alternativas para desarrollar la etapa productiva',
+      body: 'El reglamento contempla alternativas para aplicar las competencias en contextos productivos. La opción y sus requisitos dependen del programa y del procedimiento institucional vigente.',
       items: [
-        'Contrato de aprendizaje con empresa patrocinadora.',
-        'Vínculo laboral o contractual afín al programa.',
-        'Proyecto productivo o iniciativa SENNOVA / emprendimiento.',
-        'Pasantías o prácticas (incluye economía popular y campesina).',
-        'Monitorías académicas o administrativas en centros SENA.',
+        'Consulta con el centro las alternativas habilitadas para el programa y la ficha.',
+        'Confirma requisitos, aprobación, seguimiento y documentación antes de iniciar la etapa.',
+        'Registra la alternativa confirmada con el equipo responsable de etapa productiva.',
       ],
     },
     {
       tag: 'Novedades y Debido Proceso',
       title: 'Trámites académicos y sanciones',
-      body: 'El aprendiz puede solicitar novedades justificadas sin perder sus logros previos. Las faltas graves son evaluadas por el Comité de Evaluación y Seguimiento.',
+      body: 'Las novedades y actuaciones académicas requieren el trámite y soporte definidos por el centro. Consulta orientación antes de registrar un cambio de estado en este aplicativo.',
       items: [
-        'Novedades: Traslado, Aplazamiento, Reingreso y Retiro voluntario.',
-        'Sanciones: Condicionamiento o Cancelación de matrícula.',
-        'Inhabilidad por cancelación: 6 a 12 meses (académica) o 12 a 24 meses (disciplinaria).',
+        'Entre las novedades que pueden existir están el traslado, aplazamiento, reingreso y retiro voluntario; verifica condiciones y plazos vigentes.',
+        'Las decisiones y medidas formativas o disciplinarias corresponden al procedimiento institucional y deben respetar el debido proceso.',
+        'Este aplicativo solo guarda un estado local; no solicita ni resuelve novedades oficiales.',
       ],
     },
   ],
@@ -173,19 +222,19 @@ const senaRulesSections = {
     },
     {
       tag: 'Niveles de Formación',
-      title: 'Oferta formativa SENA y duración orientativa',
-      body: 'Los programas titulados y complementarios se organizan según el nivel de cualificación:',
+      title: 'Niveles de formación y duración',
+      body: 'La duración depende del diseño curricular y de la ficha vigente. Usa esta lista como referencia para clasificar el catálogo, no como una oferta o duración oficial confirmada:',
       items: [
-        'Operario (3 a 6 meses) y Auxiliar (6 meses).',
-        'Técnico (12 a 15 meses, incluye etapa productiva).',
-        'Tecnólogo (24 a 27 meses, incluye etapa productiva).',
-        'Especialización Tecnológica (6 meses) y Formación Complementaria (10 a 300 horas).',
+        'Operario y Auxiliar.',
+        'Técnico y Tecnólogo.',
+        'Especialización Tecnológica.',
+        'Formación Complementaria.',
       ],
     },
     {
       tag: 'Reglas del Aplicativo',
-      title: 'Validaciones para nuevos registros',
-      body: 'Para mantener datos confiables en Formación Huila, el sistema valida automáticamente:',
+      title: 'Validaciones de integridad de datos',
+      body: 'Para mantener la coherencia de los registros locales, el sistema valida automáticamente:',
       items: [
         'Documento de identidad único (6 a 12 dígitos) y teléfono celular de 10 dígitos.',
         'Correo electrónico único y código único por programa de formación.',
@@ -210,16 +259,20 @@ const manualDocs = [
   {
     id: 'reglamento',
     title: 'Reglamento del Aprendiz SENA (Acuerdo 009 de 2024)',
-    description: 'Normativa completa: derechos, deberes, etapa lectiva, planes de mejoramiento, etapa productiva, novedades y debido proceso.',
+    audience: 'Para aprendices, instructores y comités de seguimiento',
+    description: 'Documento de orientación sobre derechos, deberes, etapas de formación, evaluación, novedades y debido proceso.',
     path: '/manuales/reglamento-aprendiz-sena-acuerdo-009-2024.md',
-    filename: 'reglamento-aprendiz-sena-acuerdo-009-2024.md',
+    pdfPath: '/manuales/reglamento-aprendiz-sena-acuerdo-009-2024.pdf',
+    pdfFilename: 'reglamento-aprendiz-sena-acuerdo-009-2024.pdf',
   },
   {
     id: 'nuevos-aprendices',
     title: 'Manual para Nuevos Aprendices y Formaciones SENA',
-    description: 'Guía práctica de ruta formativa, niveles de formación, equivalencia A/D y reglas de registro en el aplicativo.',
+    audience: 'Ideal para aprendices de primer ingreso y orientación',
+    description: 'Guía de referencia sobre la ruta de ingreso, niveles formativos y reglas internas de captura del aplicativo.',
     path: '/manuales/manual-nuevos-aprendices-y-formaciones.md',
-    filename: 'manual-nuevos-aprendices-y-formaciones.md',
+    pdfPath: '/manuales/manual-nuevos-aprendices-y-formaciones.pdf',
+    pdfFilename: 'manual-nuevos-aprendices-y-formaciones.pdf',
   },
 ];
 
@@ -345,14 +398,15 @@ async function renderHome() {
       <section class="hero">
         <div class="hero-badge">SENA · Regional Huila · Acuerdo 009 de 2024</div>
         <h1>Formación profesional integral, clara y conectada.</h1>
-        <p>Gestiona programas, nuevos aprendices, instructores, cursos, matrículas y calificaciones bajo los lineamientos y el Reglamento del Aprendiz SENA.</p>
+        <p>Organiza programas, aprendices, instructores, cursos, matrículas y calificaciones; consulta también material de orientación sobre el Reglamento del Aprendiz SENA.</p>
         <div class="hero-actions">
           ${linkButton('/aprendices/nuevo', 'Registrar nuevo aprendiz', 'primary-hero')}
           ${linkButton('/reglamento', 'Consultar reglas y manuales', 'ghost-light')}
         </div>
       </section>
+      <div class="catalog-notice" role="note"><strong>Importante:</strong> los registros iniciales son ejemplos para probar el aplicativo. La oferta, los cupos y las convocatorias cambian por centro y fecha; verifícalos en los canales oficiales antes de orientar una inscripción.</div>
       <div class="stats">
-        <div class="stat"><span>Programas formativos</span><strong>${cache.programas.length}</strong><small>Oferta SENA registrada</small></div>
+        <div class="stat"><span>Programas formativos</span><strong>${cache.programas.length}</strong><small>Registros de referencia</small></div>
         <div class="stat"><span>Aprendices</span><strong>${cache.aprendices.length}</strong><small>Etapa lectiva y productiva</small></div>
         <div class="stat"><span>Instructores</span><strong>${cache.instructores.length}</strong><small>Talento técnico y transversal</small></div>
       </div>
@@ -364,7 +418,7 @@ async function renderHome() {
         <div class="roadmap-steps">
           <div class="roadmap-step"><b>1</b><strong>Inscripción</strong><span>Registro con documento y correo activo.</span></div>
           <div class="roadmap-step"><b>2</b><strong>Matrícula e Inducción</strong><span>Asignación al programa e inducción SENA.</span></div>
-          <div class="roadmap-step"><b>3</b><strong>Etapa Lectiva</strong><span>Competencias y planes de mejoramiento (máx. 20 días).</span></div>
+          <div class="roadmap-step"><b>3</b><strong>Etapa Lectiva</strong><span>Competencias, evidencias y seguimiento del instructor.</span></div>
           <div class="roadmap-step"><b>4</b><strong>Etapa Productiva</strong><span>Contrato, vínculo laboral, proyecto, pasantía o monitoría.</span></div>
           <div class="roadmap-step"><b>5</b><strong>Certificación</strong><span>Resultados aprobados (A) y titulación SENA.</span></div>
         </div>
@@ -410,7 +464,7 @@ async function renderList(resource) {
     document.querySelector('#connection span').textContent = 'API conectada';
     const actions = linkButton(`/${resource}/nuevo`, `+ Crear ${config.singular.toLowerCase()}`);
     const guide = moduleGuides[resource]
-      ? `<div class="info-banner"><span>${escapeHtml(moduleGuides[resource])}</span><a href="/reglamento" data-link>Ver manual SENA →</a></div>`
+      ? `<div class="info-banner"><span>${escapeHtml(moduleGuides[resource])}</span><a href="/reglamento" data-link>Consultar orientación →</a></div>`
       : '';
     const toolbar = `
       <div class="toolbar">
@@ -502,7 +556,7 @@ function getProgramIds(resource, row) {
   return learner?.programaId ? [learner.programaId] : [];
 }
 
-function inputFor(field, value, data) {
+function inputFor(resource, field, value, data) {
   const valueAttr = value === undefined || value === null ? '' : String(value);
   const required = field.required ? ' required' : '';
   const min = field.min !== undefined ? ` min="${field.min}"` : '';
@@ -512,13 +566,19 @@ function inputFor(field, value, data) {
   const length = field.minLength ? ` minlength="${field.minLength}"` : '';
   let control;
   if (field.type === 'relation') {
-    const options = (data[field.resource] || []).map((row) => {
+    const relatedRows = (data[field.resource] || []).filter((row) =>
+      !(resource === 'cursos' && field.key === 'instructorId') ||
+      row.estado === true || String(row.id) === String(value));
+    const options = relatedRows.map((row) => {
       const title = modules[field.resource].title(row, data);
       return `<option value="${escapeHtml(row.id)}" ${String(value) === String(row.id) ? 'selected' : ''}>${escapeHtml(title)}</option>`;
     }).join('');
     control = `<select id="${field.key}" name="${field.key}"${required}><option value="">Selecciona ${escapeHtml(field.label.toLowerCase())}</option>${options}</select>`;
-    if (!data[field.resource]?.length) {
-      control += `<small class="hint">Primero crea un registro en ${escapeHtml(modules[field.resource].label)}.</small>`;
+    if (!relatedRows.length) {
+      const instruction = resource === 'cursos' && field.key === 'instructorId'
+        ? 'Primero registra o activa un instructor.'
+        : `Primero crea un registro en ${modules[field.resource].label}.`;
+      control += `<small class="hint">${escapeHtml(instruction)}</small>`;
     }
   } else if (field.type === 'boolean') {
     const selected = value === undefined ? true : Boolean(value);
@@ -534,8 +594,34 @@ function inputFor(field, value, data) {
     const inputType = field.type || 'text';
     const maxDate = inputType === 'date' && field.key === 'fechaNacimiento' ? ` max="${new Date().toISOString().slice(0, 10)}"` : '';
     control = `<input id="${field.key}" name="${field.key}" type="${inputType}" value="${escapeHtml(valueAttr)}"${required}${min}${max}${step}${pattern}${length}${maxDate}>`;
+    if (field.key === 'nota') {
+      control += `<div class="grade-preview" id="grade-preview" aria-live="polite"></div>`;
+    }
   }
   return `<div class="field"><label for="${field.key}">${escapeHtml(field.label)}${field.required ? ' *' : ''}</label>${control}${field.hint ? `<small class="hint">${escapeHtml(field.hint)}</small>` : ''}</div>`;
+}
+
+function updateGradePreview(rawValue) {
+  const preview = document.querySelector('#grade-preview');
+  if (!preview) return;
+  if (rawValue === '' || rawValue === null || rawValue === undefined) {
+    preview.className = 'grade-preview';
+    preview.textContent = 'Ingresa una nota entre 0.0 y 5.0 para ver la equivalencia local de referencia (A / D).';
+    return;
+  }
+  const num = Number(rawValue);
+  if (!Number.isFinite(num) || num < 0 || num > 5) {
+    preview.className = 'grade-preview warn';
+    preview.textContent = 'La nota debe estar entre 0.0 y 5.0.';
+    return;
+  }
+  if (num >= 3) {
+    preview.className = 'grade-preview ok';
+    preview.textContent = `Equivalencia local: A (Aprobado) · Nota ${num.toFixed(1)}`;
+  } else {
+    preview.className = 'grade-preview warn';
+    preview.textContent = 'Equivalencia local: D (No Aprobado). Confirma el seguimiento con el instructor.';
+  }
 }
 
 async function renderForm(resource, id = null) {
@@ -550,7 +636,7 @@ async function renderForm(resource, id = null) {
       current.estado = 'Activo';
     }
     if (!id && resource === 'instructores') current.estado = true;
-    if (!id && resource === 'programas') current.estado = true;
+    if (!id && resource === 'programas') current.estado = false;
     if (!id && resource === 'cursos') current.estado = 'Disponible';
     if (!id && resource === 'matriculas') {
       current.estado = 'Matriculado';
@@ -558,21 +644,24 @@ async function renderForm(resource, id = null) {
     }
     if (!id && resource === 'calificaciones') current.fecha = new Date().toISOString().slice(0, 10);
     const heading = id ? `Editar ${config.singular.toLowerCase()}` : `Crear ${config.singular.toLowerCase()}`;
-    const guide = moduleGuides[resource]
-      ? `<div class="info-banner"><span>${escapeHtml(moduleGuides[resource])}</span><a href="/reglamento" data-link>Reglas SENA →</a></div>`
+    const norm = formNormGuides[resource];
+    const normCard = norm
+      ? `<section class="form-norm-card"><h2>${escapeHtml(norm.title)}</h2><ul>${norm.rules.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul></section>`
       : '';
     app.innerHTML = `
       <a class="back-link" href="/${resource}" data-link>← Volver a ${config.label.toLowerCase()}</a>
-      ${pageHeading('Formulario SENA', heading, id ? 'Actualiza los datos y guarda los cambios.' : 'Completa los campos obligatorios (*) según las reglas SENA.')}
-      ${guide}
+      ${pageHeading('Formulario de gestión', heading, id ? 'Actualiza los datos verificados y guarda los cambios.' : 'Completa los campos obligatorios (*) con información verificada.')}
+      ${normCard}
+      <div class="form-advisory" role="note"><strong>Alcance:</strong> las reglas de esta pantalla son validaciones del aplicativo y una guía de captura; no reemplazan el Reglamento del Aprendiz, la ficha del programa ni los procedimientos oficiales del SENA.</div>
       <form class="form-panel" id="record-form" data-resource="${resource}" data-id="${escapeHtml(id || '')}">
         <div class="form-grid">${config.fields.map((field) => {
           const value = current[field.key];
           const full = field.type === 'textarea' || ['correo', 'descripcion', 'observacion'].includes(field.key);
-          return inputFor(field, value, cache).replace('class="field"', `class="field${full ? ' full' : ''}"`);
+          return inputFor(resource, field, value, cache).replace('class="field"', `class="field${full ? ' full' : ''}"`);
         }).join('')}</div>
         <div class="form-actions"><button class="btn" type="submit">${id ? 'Guardar cambios' : 'Crear registro'}</button>${linkButton(`/${resource}`, 'Cancelar', true)}</div>
       </form>`;
+    if (resource === 'calificaciones') updateGradePreview(current.nota ?? '');
   } catch (error) {
     app.innerHTML = `<section class="error-panel"><strong>No se pudo preparar el formulario.</strong><p>${escapeHtml(error.message)}</p>${linkButton(`/${resource}`, 'Volver al listado', true)}</section>`;
   }
@@ -685,21 +774,22 @@ function renderRulesAndManuals() {
       <div>
         <div class="hero-badge">Normativa SENA · Regional Huila</div>
         <h1>Reglas y Manuales SENA</h1>
-        <p>Consulta de forma clara el Reglamento del Aprendiz (Acuerdo 009 de 2024), la guía de ingreso para nuevos aprendices y los manuales anexos descargables.</p>
+        <p>Consulta una guía práctica sobre el Reglamento del Aprendiz (Acuerdo 009 de 2024), la ruta de ingreso y los manuales descargables en PDF.</p>
       </div>
       <div class="heading-actions">
         ${linkButton('/aprendices/nuevo', 'Registrar aprendiz', 'primary-hero')}
       </div>
     </section>
     <div class="rules-highlights">
-      <div class="highlight-box"><strong>Planes de mejoramiento</strong><span>Máximo 2 por fase o módulo, con plazo hasta de 20 días calendario.</span></div>
-      <div class="highlight-box"><strong>5 alternativas productivas</strong><span>Contrato, vínculo laboral, proyecto productivo, pasantía o monitoría.</span></div>
-      <div class="highlight-box"><strong>Escala de evaluación SENA</strong><span>Nota ≥ 3.0 equivale a <b>A (Aprobado)</b>; nota &lt; 3.0 equivale a <b>D (Mejoramiento)</b>.</span></div>
+      <div class="highlight-box"><strong>Planes de mejoramiento</strong><span>Consulta con el instructor y el centro los pasos y plazos aplicables al caso.</span></div>
+      <div class="highlight-box"><strong>Etapa productiva</strong><span>Confirma con tu centro las alternativas habilitadas y los requisitos de tu programa.</span></div>
+      <div class="highlight-box"><strong>Equivalencia del aplicativo</strong><span>La etiqueta A/D y la escala numérica son referencias locales; sigue los criterios oficiales del resultado.</span></div>
     </div>
+    <div class="catalog-notice" role="note"><strong>Nota de consulta:</strong> este contenido resume material de orientación del proyecto. Para decisiones académicas, verifica el texto oficial vigente, la ficha y los procedimientos de tu centro SENA.</div>
     <div class="rules-tabs" role="tablist" aria-label="Secciones normativas SENA">
       <button class="chip" type="button" data-rules-tab="reglamento" aria-pressed="${rulesState.tab === 'reglamento'}">Reglamento (Acuerdo 009/2024)</button>
       <button class="chip" type="button" data-rules-tab="aprendices" aria-pressed="${rulesState.tab === 'aprendices'}">Nuevos Aprendices y Formaciones</button>
-      <button class="chip" type="button" data-rules-tab="manuales" aria-pressed="${rulesState.tab === 'manuales'}">Manuales Anexos (.md)</button>
+      <button class="chip" type="button" data-rules-tab="manuales" aria-pressed="${rulesState.tab === 'manuales'}">Manuales Anexos (PDF)</button>
     </div>
     ${rulesState.tab !== 'manuales' ? `<div class="toolbar"><input class="search-input" type="search" id="rules-search" placeholder="Buscar regla SENA (ej. etapa productiva, plan de mejoramiento, deserción, aplazamiento)..." value="${escapeHtml(rulesState.search)}" aria-label="Buscar en reglas SENA"></div>` : ''}
     <div id="rules-content"></div>`;
@@ -717,15 +807,20 @@ function renderRulesContent() {
   if (rulesState.tab === 'manuales') {
     const selected = manualDocs.find((item) => item.id === rulesState.selectedManual) || manualDocs[0];
     container.innerHTML = `
+      <div class="info-banner">
+        <span><b>¿Cómo usar los manuales?</b> 1) Elige un documento. 2) Pulsa <b>Leer aquí</b> para consultar la guía en pantalla. 3) Usa <b>Descargar PDF</b> para guardarlo o <b>Abrir PDF</b> para leerlo con el visor de tu dispositivo.</span>
+      </div>
+      <div class="manual-disclaimer"><strong>Ten en cuenta:</strong> las guías de esta aplicación son material de orientación. El PDF se descarga sin iniciar sesión; confirma siempre la versión vigente de la normativa en los canales oficiales del SENA.</div>
       <div class="rules-grid">
         ${manualDocs.map((doc) => `
           <article class="guide-card">
-            <span class="guide-tag">Documento Anexo</span>
+            <span class="guide-tag">${escapeHtml(doc.audience)}</span>
             <h3>${escapeHtml(doc.title)}</h3>
             <p>${escapeHtml(doc.description)}</p>
             <div class="heading-actions" style="margin-top:14px">
-              <button class="btn${doc.id === selected.id ? '' : ' secondary'}" type="button" data-open-manual="${escapeHtml(doc.id)}">Leer aquí</button>
-              <a class="btn navy" href="${doc.path}" download="${escapeHtml(doc.filename)}">Descargar .md</a>
+              <a class="btn" href="${doc.pdfPath}" download="${escapeHtml(doc.pdfFilename)}">Descargar manual en PDF</a>
+              <button class="btn${doc.id === selected.id ? ' navy' : ' secondary'}" type="button" data-open-manual="${escapeHtml(doc.id)}">Leer aquí</button>
+              <a class="btn secondary" href="${doc.pdfPath}" target="_blank" rel="noopener">Abrir PDF ↗</a>
             </div>
           </article>
         `).join('')}
@@ -733,10 +828,10 @@ function renderRulesContent() {
       <section class="manual-viewer">
         <div class="page-heading" style="margin-bottom:8px">
           <div>
-            <div class="eyebrow">Vista previa del manual anexo</div>
+            <div class="eyebrow">Lectura en línea del documento</div>
             <h2 style="margin-bottom:4px">${escapeHtml(selected.title)}</h2>
           </div>
-          <a class="btn secondary" href="${selected.path}" target="_blank" rel="noopener">Abrir archivo completo ↗</a>
+          <a class="btn" href="${selected.pdfPath}" download="${escapeHtml(selected.pdfFilename)}">Descargar PDF ↓</a>
         </div>
         <div class="manual-body">${renderMarkdownSimple(rulesState.manualText || 'Selecciona un manual para visualizarlo.')}</div>
       </section>`;
@@ -845,6 +940,9 @@ document.addEventListener('input', (event) => {
   if (event.target.id === 'rules-search') {
     rulesState.search = event.target.value;
     renderRulesContent();
+  }
+  if (event.target.id === 'nota') {
+    updateGradePreview(event.target.value);
   }
 });
 

@@ -52,10 +52,18 @@ test('persists new records and makes them available after restarting the store',
 test('validates references, prevents duplicates, and nulls optional links on delete', async () => {
   const data = emptyData();
   data.programas.push({ id: 1, nombre: 'Software', codigo: 'SW', nivel: 'Tecnólogo', duracion: 24, estado: true });
+  data.instructores.push({
+    id: 1, documento: '12345678', nombres: 'Perfil', apellidos: 'Inactivo',
+    correo: 'inactive@example.com', especialidad: 'Desarrollo', estado: false,
+  });
   const { store } = await createStore(data);
 
   await assert.rejects(
     store.create('programas', { nombre: 'Otro', codigo: 'SW', nivel: 'Técnico', duracion: 12, estado: true }),
+    StoreError,
+  );
+  await assert.rejects(
+    store.create('programas', { nombre: 'Otro', codigo: 'sw', nivel: 'Técnico', duracion: 12, estado: true }),
     StoreError,
   );
   await assert.rejects(
@@ -65,10 +73,23 @@ test('validates references, prevents duplicates, and nulls optional links on del
     }),
     StoreError,
   );
+  await assert.rejects(
+    store.create('cursos', {
+      nombre: 'Java', descripcion: '', horas: 60, instructorId: '1', programaId: '1', estado: 'Disponible',
+    }),
+    /instructores activos/,
+  );
   await store.create('aprendices', {
     documento: '12345678', nombres: 'Ana', apellidos: 'Díaz', correo: 'ana@example.com',
     telefono: '3001234567', fechaNacimiento: '2000-02-29', ciudad: 'Neiva', programaId: '1', estado: 'Activo',
   });
+  await assert.rejects(
+    store.create('aprendices', {
+      documento: '87654321', nombres: 'Otra', apellidos: 'Persona', correo: 'ANA@EXAMPLE.COM',
+      telefono: '3001234568', fechaNacimiento: '2000-02-29', ciudad: 'Neiva', programaId: '1', estado: 'Activo',
+    }),
+    StoreError,
+  );
 
   assert.equal(await store.delete('programas', '1'), true);
   assert.equal((await store.get('aprendices', '1')).programaId, null);

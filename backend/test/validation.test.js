@@ -24,6 +24,10 @@ test('allows an apprentice without a program but validates dates and email', () 
   assert.equal(validate('aprendices', apprentice).data.programaId, null);
   assert.match(validate('aprendices', { ...apprentice, fechaNacimiento: '2025-02-29' }).error, /YYYY-MM-DD/);
   assert.match(validate('aprendices', { ...apprentice, correo: 'correo-invalido' }).error, /correo válido/);
+  assert.equal(validate('aprendices', apprentice).data.correo, 'ana@example.com');
+  assert.match(validate('aprendices', { ...apprentice, documento: '123-456' }).error, /documento.*6 y 12 dígitos/i);
+  assert.match(validate('aprendices', { ...apprentice, telefono: '300123456' }).error, /10 dígitos/);
+  assert.match(validate('aprendices', { ...apprentice, fechaNacimiento: '2999-01-01' }).error, /no puede ser futura/);
 });
 
 test('limits grades and requires related enrollment identifiers', () => {

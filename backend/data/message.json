@@ -5,7 +5,7 @@
       "nombre": "Análisis y Desarrollo de Software",
       "codigo": "ADSO",
       "nivel": "Tecnólogo",
-      "duracion": 24,
+      "duracion": 27,
       "estado": true
     },
     {
@@ -15,6 +15,150 @@
       "nivel": "Técnico",
       "duracion": 15,
       "estado": true
+    },
+    {
+      "id": 3,
+      "nombre": "Gestión de Redes de Datos",
+      "codigo": "GRD",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": 4,
+      "nombre": "Sistemas Teleinformáticos",
+      "codigo": "STI",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": 5,
+      "nombre": "Contabilización de Operaciones Comerciales y Financieras",
+      "codigo": "COCF",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": true
+    },
+    {
+      "id": 6,
+      "nombre": "Gestión Empresarial",
+      "codigo": "GEM",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": 7,
+      "nombre": "Seguridad y Salud en el Trabajo",
+      "codigo": "SST",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": true
+    },
+    {
+      "id": 8,
+      "nombre": "Cocina",
+      "codigo": "COC",
+      "nivel": "Técnico",
+      "duracion": 12,
+      "estado": true
+    },
+    {
+      "id": 9,
+      "nombre": "Construcción de Edificaciones",
+      "codigo": "CDE",
+      "nivel": "Operario",
+      "duracion": 6,
+      "estado": true
+    },
+    {
+      "id": 10,
+      "nombre": "Almacenamiento, Empaque y Embalaje de Objetos",
+      "codigo": "AEEO",
+      "nivel": "Auxiliar",
+      "duracion": 6,
+      "estado": true
+    },
+    {
+      "id": 11,
+      "nombre": "Seguridad en Redes de Computadores",
+      "codigo": "ESRC",
+      "nivel": "Especialización Tecnológica",
+      "duracion": 6,
+      "estado": true
+    },
+    {
+      "id": 12,
+      "nombre": "Fundamentos de Inteligencia Artificial Aplicada",
+      "codigo": "FIAA",
+      "nivel": "Formación Complementaria",
+      "duracion": 2,
+      "estado": true
+    },
+    {
+      "id": 13,
+      "nombre": "Técnico en Sistemas",
+      "codigo": "REF-TSI",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": false
+    },
+    {
+      "id": 14,
+      "nombre": "Técnico en Atención Integral a la Primera Infancia",
+      "codigo": "REF-AIPI",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": false
+    },
+    {
+      "id": 15,
+      "nombre": "Tecnólogo en Gestión Logística",
+      "codigo": "REF-GL",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": false
+    },
+    {
+      "id": 16,
+      "nombre": "Técnico en Producción Agropecuaria",
+      "codigo": "REF-PA",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": false
+    },
+    {
+      "id": 17,
+      "nombre": "Tecnólogo en Gestión del Talento Humano",
+      "codigo": "REF-GTH",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": false
+    },
+    {
+      "id": 18,
+      "nombre": "Tecnólogo en Gestión de Mercados",
+      "codigo": "REF-GM",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": false
+    },
+    {
+      "id": 19,
+      "nombre": "Técnico en Electricidad Industrial",
+      "codigo": "REF-EI",
+      "nivel": "Técnico",
+      "duracion": 15,
+      "estado": false
+    },
+    {
+      "id": 20,
+      "nombre": "Tecnólogo en Gestión de Empresas Agropecuarias",
+      "codigo": "REF-GEA",
+      "nivel": "Tecnólogo",
+      "duracion": 24,
+      "estado": false
     }
   ],
   "aprendices": [
@@ -23,36 +167,36 @@
       "documento": "1001234567",
       "nombres": "Juan David",
       "apellidos": "Pérez López",
-      "correo": "juan.perez@example.com",
+      "correo": "juan.perez@soy.sena.edu.co",
       "telefono": "3001234567",
       "fechaNacimiento": "2003-05-15",
       "ciudad": "Neiva",
       "programaId": 1,
-      "estado": "Activo"
+      "estado": "En etapa lectiva"
     },
     {
       "id": 2,
       "documento": "1002345678",
       "nombres": "María Fernanda",
       "apellidos": "Gómez Ruiz",
-      "correo": "maria.gomez@example.com",
+      "correo": "maria.gomez@soy.sena.edu.co",
       "telefono": "3109876543",
       "fechaNacimiento": "2002-08-20",
       "ciudad": "Pitalito",
       "programaId": 2,
-      "estado": "Activo"
+      "estado": "En etapa productiva"
     },
     {
       "id": 3,
       "documento": "1003456789",
       "nombres": "Andrés Felipe",
       "apellidos": "Rodríguez Díaz",
-      "correo": "andres.rodriguez@example.com",
+      "correo": "andres.rodriguez@soy.sena.edu.co",
       "telefono": "3204567890",
       "fechaNacimiento": "2004-01-10",
       "ciudad": "Neiva",
       "programaId": 1,
-      "estado": "Inactivo"
+      "estado": "Aplazado"
     }
   ],
   "instructores": [
@@ -61,7 +205,7 @@
       "documento": "12345678",
       "nombres": "Carlos",
       "apellidos": "Ramírez",
-      "correo": "carlos.ramirez@example.com",
+      "correo": "carlos.ramirez@sena.edu.co",
       "especialidad": "Desarrollo de Software",
       "estado": true
     },
@@ -70,34 +214,145 @@
       "documento": "87654321",
       "nombres": "Laura",
       "apellidos": "Martínez",
-      "correo": "laura.martinez@example.com",
-      "especialidad": "Bases de Datos",
+      "correo": "laura.martinez@sena.edu.co",
+      "especialidad": "Bases de Datos y Analítica",
       "estado": true
+    },
+    {
+      "id": 3,
+      "documento": "1075234890",
+      "nombres": "Diego Alejandro",
+      "apellidos": "Vargas Muñoz",
+      "correo": "diego.vargas@sena.edu.co",
+      "especialidad": "Redes, Ciberseguridad e Infraestructura",
+      "estado": true
+    },
+    {
+      "id": 4,
+      "documento": "1075890123",
+      "nombres": "Paula Andrea",
+      "apellidos": "Quintero Trujillo",
+      "correo": "paula.quintero@sena.edu.co",
+      "especialidad": "Contabilidad, Finanzas y Gestión Empresarial",
+      "estado": true
+    },
+    {
+      "id": 5,
+      "documento": "1081456789",
+      "nombres": "Julián Esteban",
+      "apellidos": "Osorio Polanía",
+      "correo": "julian.osorio@sena.edu.co",
+      "especialidad": "Seguridad y Salud en el Trabajo (SST)",
+      "estado": true
+    },
+    {
+      "id": 6,
+      "documento": "55123456",
+      "nombres": "Claudia Patricia",
+      "apellidos": "Méndez Rojas",
+      "correo": "claudia.mendez@sena.edu.co",
+      "especialidad": "Gastronomía y Cocina Colombiana",
+      "estado": true
+    },
+    {
+      "id": 7,
+      "documento": "77198234",
+      "nombres": "Héctor Fabio",
+      "apellidos": "Losada Cabrera",
+      "correo": "hector.losada@sena.edu.co",
+      "especialidad": "Construcción, Logística y Operaciones",
+      "estado": true
+    },
+    {
+      "id": 8,
+      "documento": "9000000001",
+      "nombres": "Perfil de ejemplo",
+      "apellidos": "Agroindustria",
+      "correo": "instructor.agro@example.com",
+      "especialidad": "Agroindustria y producción agropecuaria",
+      "estado": false
+    },
+    {
+      "id": 9,
+      "documento": "9000000002",
+      "nombres": "Perfil de ejemplo",
+      "apellidos": "Bilingüismo",
+      "correo": "instructor.idiomas@example.com",
+      "especialidad": "Bilingüismo e inglés para el trabajo",
+      "estado": false
+    },
+    {
+      "id": 10,
+      "documento": "9000000003",
+      "nombres": "Perfil de ejemplo",
+      "apellidos": "Turismo",
+      "correo": "instructor.turismo@example.com",
+      "especialidad": "Turismo, guianza y servicios de alojamiento",
+      "estado": false
+    },
+    {
+      "id": 11,
+      "documento": "9000000004",
+      "nombres": "Perfil de ejemplo",
+      "apellidos": "Electricidad",
+      "correo": "instructor.electricidad@example.com",
+      "especialidad": "Electricidad, electrónica y mantenimiento",
+      "estado": false
     }
   ],
   "cursos": [
     {
       "id": 1,
-      "nombre": "Fundamentos de Java",
-      "descripcion": "Introducción a la programación orientada a objetos",
-      "horas": 60,
+      "nombre": "Fundamentos de Java y POO",
+      "descripcion": "Construcción de algoritmos y programación orientada a objetos según competencias ADSO",
+      "horas": 80,
       "instructorId": 1,
+      "programaId": 1,
       "estado": "Disponible"
     },
     {
       "id": 2,
-      "nombre": "Bases de Datos SQL",
-      "descripcion": "Diseño y consultas de bases de datos relacionales",
-      "horas": 48,
+      "nombre": "Bases de Datos Relacionales SQL",
+      "descripcion": "Diseño lógico, normalización y consultas SQL para sistemas de información",
+      "horas": 60,
       "instructorId": 2,
-      "estado": "Disponible"
+      "programaId": 2,
+      "estado": "En curso"
     },
     {
       "id": 3,
-      "nombre": "Desarrollo Web con React",
-      "descripcion": "Desarrollo de interfaces web modernas",
-      "horas": 60,
+      "nombre": "Desarrollo Web Frontend Moderno",
+      "descripcion": "Interfaces web responsivas y accesibles conectadas a servicios REST",
+      "horas": 80,
       "instructorId": 1,
+      "programaId": 1,
+      "estado": "Disponible"
+    },
+    {
+      "id": 4,
+      "nombre": "Enrutamiento y Seguridad Perimetral",
+      "descripcion": "Configuración de redes LAN/WAN y políticas de seguridad informática",
+      "horas": 90,
+      "instructorId": 3,
+      "programaId": 3,
+      "estado": "Disponible"
+    },
+    {
+      "id": 5,
+      "nombre": "Contabilidad General y Normativa Tributaria",
+      "descripcion": "Registro contable, estados financieros y obligaciones tributarias vigentes",
+      "horas": 70,
+      "instructorId": 4,
+      "programaId": 5,
+      "estado": "Disponible"
+    },
+    {
+      "id": 6,
+      "nombre": "Prevención de Riesgos Laborales",
+      "descripcion": "Identificación de peligros, valoración de riesgos y planes de emergencia",
+      "horas": 60,
+      "instructorId": 5,
+      "programaId": 7,
       "estado": "Disponible"
     }
   ],
@@ -107,7 +362,7 @@
       "aprendizId": 1,
       "cursoId": 1,
       "fechaMatricula": "2026-11-01",
-      "estado": "Matriculado"
+      "estado": "En etapa lectiva"
     },
     {
       "id": 2,
@@ -121,14 +376,14 @@
       "aprendizId": 2,
       "cursoId": 1,
       "fechaMatricula": "2026-11-03",
-      "estado": "Matriculado"
+      "estado": "En etapa productiva"
     },
     {
       "id": 4,
       "aprendizId": 3,
       "cursoId": 3,
       "fechaMatricula": "2026-11-04",
-      "estado": "Retirado"
+      "estado": "Aplazado"
     }
   ],
   "calificaciones": [
@@ -136,21 +391,21 @@
       "id": 1,
       "matriculaId": 1,
       "nota": 4.5,
-      "observacion": "Excelente desempeño",
+      "observacion": "Excelente desempeño y cumplimiento de evidencias",
       "fecha": "2026-11-15"
     },
     {
       "id": 2,
       "matriculaId": 2,
       "nota": 3.8,
-      "observacion": "Buen desempeño",
+      "observacion": "Buen desempeño en consultas SQL",
       "fecha": "2026-11-16"
     },
     {
       "id": 3,
       "matriculaId": 3,
       "nota": 2.5,
-      "observacion": "Requiere refuerzo",
+      "observacion": "Requiere plan de mejoramiento académico (plazo 20 días)",
       "fecha": "2026-11-17"
     }
   ]

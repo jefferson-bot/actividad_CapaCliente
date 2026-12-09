@@ -4,21 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00324D">
+  <link rel="icon" type="image/png" href="/assets/logo-sena.png">
   <title>SENA Regional Huila · Gestión Académica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.2.0">
-  <script type="module" src="./app.js?v=1.2.0"></script>
+  <link rel="stylesheet" href="/styles.css?v=1.2.1">
+  <script type="module" src="/app.js?v=1.2.1"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="/" data-link>
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
-          <circle cx="16" cy="7.5" r="3.5" fill="currentColor"/>
-          <path d="M16 12.5c-5.2 0-9.5 3.1-9.5 3.1l2.1 3.2s3.1-1.9 5.5-2.1L10.5 27h3.8l1.7-5.6L17.7 27h3.8l-3.6-10.3c2.4.2 5.5 2.1 5.5 2.1l2.1-3.2s-4.3-3.1-9.5-3.1Z" fill="currentColor"/>
-        </svg>
+      <span class="brand-mark">
+        <img class="brand-logo" src="/assets/logo-sena.png" alt="Logo SENA">
       </span>
       <span class="brand-text">
         <strong>SENA <b>Huila</b></strong>
@@ -46,19 +44,16 @@
     <div class="footer-grid">
       <div class="footer-col footer-about">
         <div class="footer-brand">
-          <span class="brand-mark small" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="18" height="18" fill="none">
-              <circle cx="16" cy="7.5" r="3.5" fill="currentColor"/>
-              <path d="M16 12.5c-5.2 0-9.5 3.1-9.5 3.1l2.1 3.2s3.1-1.9 5.5-2.1L10.5 27h3.8l1.7-5.6L17.7 27h3.8l-3.6-10.3c2.4.2 5.5 2.1 5.5 2.1l2.1-3.2s-4.3-3.1-9.5-3.1Z" fill="currentColor"/>
-            </svg>
+          <span class="brand-mark small">
+            <img class="brand-logo" src="/assets/logo-sena.png" alt="Logo SENA">
           </span>
           <div>
             <strong>SENA · Regional Huila</strong>
             <small>Formación Profesional Integral</small>
           </div>
         </div>
-        <p>Plataforma académica para administrar programas, nuevos aprendices, instructores, cursos, matrículas y calificaciones bajo los lineamientos del <b>Acuerdo 009 de 2024</b>.</p>
-        <div class="footer-pill">Escala SENA: <b>A</b> (Aprobado ≥ 3.0) · <b>D</b> (Mejoramiento &lt; 3.0)</div>
+        <p>Aplicación demostrativa para organizar programas, aprendices, instructores, cursos, matrículas y calificaciones, con material de orientación sobre el Acuerdo 009 de 2024.</p>
+        <div class="footer-pill">Equivalencia local de referencia: <b>A</b> (≥ 3.0) · <b>D</b> (&lt; 3.0)</div>
       </div>
       <div class="footer-col">
         <h3>Módulos de gestión</h3>
@@ -72,19 +67,19 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h3>Reglas y manuales</h3>
+        <h3>Reglas y manuales (PDF)</h3>
         <ul class="footer-nav">
           <li><a href="/reglamento" data-link>Centro de normativa SENA</a></li>
           <li><a href="/reglamento?tab=aprendices" data-link>Guía para nuevos aprendices</a></li>
-          <li><a href="/reglamento?tab=manuales" data-link>Visor de manuales anexos</a></li>
-          <li><a href="/manuales/reglamento-aprendiz-sena-acuerdo-009-2024.md" download="reglamento-aprendiz-sena-acuerdo-009-2024.md">Descargar Acuerdo 009/2024 (.md)</a></li>
-          <li><a href="/manuales/manual-nuevos-aprendices-y-formaciones.md" download="manual-nuevos-aprendices-y-formaciones.md">Descargar Manual Aprendices (.md)</a></li>
+          <li><a href="/reglamento?tab=manuales" data-link>Visor de manuales y PDF</a></li>
+          <li><a href="/manuales/reglamento-aprendiz-sena-acuerdo-009-2024.pdf" download="reglamento-aprendiz-sena-acuerdo-009-2024.pdf">Descargar Acuerdo 009/2024 (PDF)</a></li>
+          <li><a href="/manuales/manual-nuevos-aprendices-y-formaciones.pdf" download="manual-nuevos-aprendices-y-formaciones.pdf">Descargar Manual Aprendices (PDF)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© SENA Regional Huila · Aplicativo Formación Huila</span>
-      <span>Adaptado para PC, tablet y celular · v1.2.0</span>
+      <span>Adaptado para PC, tablet y celular · v1.2.1</span>
     </div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

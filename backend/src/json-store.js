@@ -79,7 +79,7 @@ export class JsonStore {
       const record = data[resource].find((item) => String(item.id) === String(id));
       if (!record) return null;
       const updated = { ...record, ...fields };
-      this.assertReferences(data, resource, updated);
+      this.assertReferences(data, resource, updated, record);
       this.assertUnique(data, resource, updated, id);
       Object.assign(record, fields);
       return updated;
@@ -112,7 +112,7 @@ export class JsonStore {
     if (!this.data) throw new Error('El almacenamiento JSON no se ha inicializado.');
   }
 
-  assertReferences(data, resource, fields) {
+  assertReferences(data, resource, fields, previous = null) {
     const definition = resources[resource];
     for (const [field, kind] of Object.entries(definition.fields)) {
       if (!kind.startsWith('relation') || fields[field] === null || fields[field] === undefined) continue;
@@ -122,8 +122,13 @@ export class JsonStore {
             : field === 'cursoId' ? 'cursos'
               : field === 'matriculaId' ? 'matriculas'
                 : null;
-      if (target && !data[target].some((record) => String(record.id) === String(fields[field]))) {
+      const relatedRecord = target && data[target].find((record) => String(record.id) === String(fields[field]));
+      if (target && !relatedRecord) {
         throw new StoreError(`El registro relacionado para "${field}" no existe.`);
+      }
+      if (resource === 'cursos' && field === 'instructorId' && relatedRecord.estado !== true &&
+          (!previous || String(previous.instructorId) !== String(fields[field]))) {
+        throw new StoreError('Solo se pueden asignar instructores activos a cursos nuevos o reasignados.');
       }
     }
   }
@@ -132,7 +137,8 @@ export class JsonStore {
     const fieldsToCheck = uniqueFields[resource] || [];
     for (const field of fieldsToCheck) {
       if (data[resource].some((record) =>
-        String(record.id) !== String(excludedId) && record[field] === fields[field])) {
+        String(record.id) !== String(excludedId) &&
+        String(record[field]).toLocaleLowerCase() === String(fields[field]).toLocaleLowerCase())) {
         throw new StoreError(`Ya existe un registro con "${field}" "${fields[field]}".`);
       }
     }

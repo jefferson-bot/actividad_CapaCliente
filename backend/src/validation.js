@@ -84,13 +84,26 @@ export function validate(resource, body, partial = false) {
       if (typeof value !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
         return { error: `El campo "${key}" debe ser un correo válido.` };
       }
-      data[key] = value.trim();
+      data[key] = value.trim().toLowerCase();
     } else if (kind.startsWith('relation')) {
       data[key] = String(value).trim();
     } else if (typeof value === 'string') {
       data[key] = value.trim();
     } else {
       return { error: `El campo "${key}" debe ser texto.` };
+    }
+  }
+  if (['aprendices', 'instructores'].includes(resource) &&
+      data.documento !== undefined && !/^\d{6,12}$/.test(data.documento)) {
+    return { error: 'El documento debe contener entre 6 y 12 dígitos, sin espacios ni separadores.' };
+  }
+  if (resource === 'aprendices') {
+    if (data.telefono !== undefined && !/^\d{10}$/.test(data.telefono)) {
+      return { error: 'El teléfono celular debe contener exactamente 10 dígitos.' };
+    }
+    if (data.fechaNacimiento !== undefined &&
+        data.fechaNacimiento > new Date().toISOString().slice(0, 10)) {
+      return { error: 'La fecha de nacimiento no puede ser futura.' };
     }
   }
   return { data };
